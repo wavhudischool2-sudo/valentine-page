@@ -4,17 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Be My Valentine 💜</title>
+
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
   <style>
     body {
       margin: 0;
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       background: linear-gradient(135deg, #7b2cbf, #c77dff);
       font-family: 'Poppins', sans-serif;
       overflow: hidden;
+      color: white;
     }
 
     .card {
@@ -23,9 +26,8 @@
       padding: 40px;
       border-radius: 20px;
       text-align: center;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-      color: white;
-      max-width: 400px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      max-width: 420px;
     }
 
     h1 {
@@ -46,12 +48,12 @@
     }
 
     button {
-      padding: 12px 24px;
+      padding: 12px 26px;
       font-size: 1rem;
       border: none;
-      border-radius: 25px;
+      border-radius: 30px;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: 0.3s ease;
     }
 
     #yesBtn {
@@ -69,18 +71,15 @@
       position: relative;
     }
 
+    /* Hearts */
     .hearts {
       position: absolute;
-      width: 100%;
-      height: 100%;
-      top: 0;
-      left: 0;
+      inset: 0;
       pointer-events: none;
     }
 
     .heart {
       position: absolute;
-      color: #ffb3c1;
       font-size: 20px;
       animation: float 5s linear infinite;
     }
@@ -91,17 +90,49 @@
       100% { transform: translateY(-10vh); opacity: 0; }
     }
 
-    .yes-message {
-      font-size: 1.5rem;
-      margin-top: 20px;
+    /* Poem Page */
+    .poem-page {
       display: none;
+      max-width: 800px;
+      padding: 60px;
+      text-align: center;
+      border-radius: 30px;
+      background: linear-gradient(180deg, #5a189a, #9d4edd, #f77f00);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+      animation: fadeIn 1.2s ease;
+    }
+
+    .poem-page h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.6rem;
+      margin-bottom: 30px;
+    }
+
+    .poem span {
+      display: block;
+      opacity: 0;
+      font-size: 1.1rem;
+      line-height: 1.9;
+      animation: writeLine 1.2s ease forwards;
+    }
+
+    @keyframes writeLine {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
+
 <body>
   <div class="hearts"></div>
 
-  <div class="card">
+  <!-- FIRST PAGE -->
+  <div class="card" id="card">
     <h1>Hey My Love 💜</h1>
     <p>Will you be my Valentine?</p>
 
@@ -109,16 +140,59 @@
       <button id="yesBtn">Yes 💕</button>
       <button id="noBtn">No 🙈</button>
     </div>
+  </div>
 
-    <div class="yes-message" id="yesMessage">
-      Yaaay! 💖 I can’t wait to spend Valentine’s with you 🥰
+  <!-- POEM PAGE -->
+  <div class="poem-page" id="poemPage">
+    <h2>For You 💜</h2>
+
+    <div class="poem">
+      <span style="animation-delay:0.5s">A brief rest ended in amber skies,</span>
+      <span style="animation-delay:1.5s">sleep interrupted by a quiet brilliance,</span>
+      <span style="animation-delay:2.5s">light stretching across roofs and roads,</span>
+      <span style="animation-delay:3.5s">turning the ordinary into pause and notice.</span>
+
+      <span style="animation-delay:5s">The horizon held a soft authority,</span>
+      <span style="animation-delay:6s">clouds layered with patience and warmth,</span>
+      <span style="animation-delay:7s">as if the evening rehearsed meaning,</span>
+      <span style="animation-delay:8s">through colour rather than sound.</span>
+
+      <span style="animation-delay:9.5s">In that moment of waking,</span>
+      <span style="animation-delay:10.5s">a comparison formed without intention,</span>
+      <span style="animation-delay:11.5s">some presences reflect light in the same manner,</span>
+      <span style="animation-delay:12.5s">not by force but by consistency.</span>
+
+      <span style="animation-delay:14s">They glisten quietly,</span>
+      <span style="animation-delay:15s">like dusk settling over the city,</span>
+      <span style="animation-delay:16s">leaving behind clarity rather than noise,</span>
+      <span style="animation-delay:17s">and a sense that beauty can be steady.</span>
+
+      <span style="animation-delay:19s">Cant wait to spend the sunset and dinner with you</span>
+      <span style="animation-delay:20.5s">and paint our skies ❤️</span>
     </div>
   </div>
 
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="blessed.mp3" type="audio/mpeg">
+  </audio>
+
   <script>
+    const bgMusic = document.getElementById('bgMusic');
+    let musicStarted = false;
+
+    // Start music on FIRST interaction (browser-safe)
+    document.addEventListener('click', () => {
+      if (!musicStarted) {
+        bgMusic.play();
+        musicStarted = true;
+      }
+    }, { once: true });
+
     const noBtn = document.getElementById('noBtn');
     const yesBtn = document.getElementById('yesBtn');
-    const yesMessage = document.getElementById('yesMessage');
+    const card = document.getElementById('card');
+    const poemPage = document.getElementById('poemPage');
     const heartsContainer = document.querySelector('.hearts');
 
     noBtn.addEventListener('mouseover', () => {
@@ -128,19 +202,19 @@
     });
 
     yesBtn.addEventListener('click', () => {
-      yesMessage.style.display = 'block';
+      card.style.display = 'none';
+      poemPage.style.display = 'block';
       createHearts();
     });
 
     function createHearts() {
-      for (let i = 0; i < 30; i++) {
+      for (let i = 0; i < 40; i++) {
         const heart = document.createElement('div');
-        heart.classList.add('heart');
+        heart.className = 'heart';
         heart.innerHTML = '💜';
         heart.style.left = Math.random() * 100 + 'vw';
         heart.style.animationDuration = 3 + Math.random() * 2 + 's';
         heartsContainer.appendChild(heart);
-
         setTimeout(() => heart.remove(), 5000);
       }
     }
